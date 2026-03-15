@@ -10,16 +10,23 @@ interface FetchMoviesResponse {
 export const fetchMovies = async (query: string): Promise<Movie[]> => {
   const token = import.meta.env.VITE_TMDB_TOKEN;
 
+  if (!token) {
+    throw new Error("TMDB token is not defined in .env");
+  }
+
+  const config = {
+    params: {
+      query,
+    },
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+  };
+
   const response = await axios.get<FetchMoviesResponse>(
     `${BASE_URL}/search/movie`,
-    {
-      params: {
-        query,
-      },
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    },
-    );
-    return response.data.results
+    config,
+  );
+  return response.data.results;
 };
