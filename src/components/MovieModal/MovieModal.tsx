@@ -58,5 +58,6 @@ export default function MovieModal({ movie, onClose }: MovieModalProps) {
         </div>
       </div>
     </div>,
-    document.getElementById("modal-root")! );
+    document.getElementById("modal-root")!,
+  );
 }
